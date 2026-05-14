@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 这一行非常重要，它能让网页完美适配手机屏幕的宽度 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致特别的你</title>
+    <style>
+        /* 页面整体样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* 占满整个手机屏幕高度 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* 柔和的背景渐变 */
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+        }
+
+        /* 跳动的爱心样式 */
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: #ff3838;
+            transform: rotate(-45deg);
+            animation: beat 1s infinite; /* 1秒跳动一次的动画 */
+            box-shadow: 0 0 40px #ff3838;
+            margin-bottom: 50px;
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: #ff3838;
+            border-radius: 50%;
+        }
+        .heart::before { top: -50px; left: 0; }
+        .heart::after { top: 0; left: 50px; }
+
+        /* 爱心跳动关键帧 */
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.3) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        /* 表白文字样式 */
+        .message {
+            text-align: center;
+            color: #333;
+            padding: 0 30px;
+            z-index: 10;
+        }
+        .message h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff3838;
+        }
+        .message p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 跳动的爱心 -->
+    <div class="heart"></div>
+
+    <!-- 表白文字内容（你可以在这里自由修改文字） -->
+    <div class="message">
+        <h1>亲爱的 [罗宝]</h1>
+        <p>
+            在这个特别的日子里，<br>
+            我想对你说：<br>
+            遇见你，是所有故事的开始。<br>
+            往后余生，风雪是你，平淡是你，<br>
+            心底温柔是你，目光所至也是你。<br><br>
+            <strong>我喜欢你，愿意和我在一起吗？</strong>
+        </p>
+    </div>
+
+    <script>
+        // 简单的 JS 交互：点击屏幕任意位置，会弹出甜蜜提示
+        document.body.addEventListener('click', function() {
+            alert("💖 收到你的心意啦！我也喜欢你！ 💖");
+        });
+    </script>
+</body>
+</html>
